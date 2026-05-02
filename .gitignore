@@ -1,0 +1,31 @@
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Build output
+target/
+build/
+out/
+
+# Logs
+*.log
+
+# Local env/secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+
+# Local data/runtime files
+data/
+*.mv.db
+*.trace.db

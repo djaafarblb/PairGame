@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Leaderboard - Memory Match</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f2f5; margin: 0; padding: 2rem; }
+        .container { background-color: white; padding: 2rem; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); max-width: 800px; margin: 0 auto; }
+        h1 { text-align: center; color: #333; }
+        table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+        th, td { padding: 1rem; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background-color: #007bff; color: white; }
+        tr:hover { background-color: #f5f5f5; }
+        .btn { display: inline-block; padding: 0.5rem 1rem; background-color: #6c757d; color: white; text-decoration: none; border-radius: 4px; margin-bottom: 1rem; }
+        .btn:hover { background-color: #5a6268; }
+        .score-highlight { font-weight: bold; color: #28a745; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a th:href="@{/}" class="btn">Retour à l'accueil</a>
+        <h1>Classement des Meilleurs Joueurs</h1>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Position</th>
+                    <th>Joueur</th>
+                    <th>Difficulté</th>
+                    <th>Score</th>
+                    <th>Tentatives</th>
+                    <th>Temps (s)</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="game, stat : ${topGames}">
+                    <td th:text="${stat.index + 1}">1</td>
+                    <td th:text="${game.player.username}">Joueur</td>
+                    <td th:text="${game.difficulty}">4x4</td>
+                    <td th:text="${game.score}" class="score-highlight">10000</td>
+                    <td th:text="${game.attempts}">10</td>
+                    <td th:text="${game.timeElapsedSeconds}">30</td>
+                    <td th:text="${#temporals.format(game.savedAt, 'dd/MM/yyyy HH:mm')}">Date</td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(topGames)}">
+                    <td colspan="7" style="text-align: center;">Aucune partie terminée pour le moment. Jouez pour être le premier !</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

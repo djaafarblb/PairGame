@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Accueil - Memory Match</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f2f5; margin: 0; padding: 2rem; }
+        .header { display: flex; justify-content: space-between; align-items: center; background-color: white; padding: 1rem 2rem; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); margin-bottom: 2rem; }
+        .container { background-color: white; padding: 2rem; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); max-width: 600px; margin: 0 auto; text-align: center; }
+        .btn { display: inline-block; padding: 0.75rem 1.5rem; margin: 0.5rem; border-radius: 4px; text-decoration: none; color: white; font-weight: bold; }
+        .btn-primary { background-color: #007bff; }
+        .btn-primary:hover { background-color: #0056b3; }
+        .btn-success { background-color: #28a745; }
+        .btn-success:hover { background-color: #218838; }
+        .btn-danger { background-color: #dc3545; }
+        .btn-danger:hover { background-color: #c82333; }
+        select { padding: 0.5rem; font-size: 1rem; margin-right: 1rem; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h2>Memory Match Game</h2>
+        <div>
+            <span>Bienvenue, <strong th:text="${username}">Joueur</strong></span>
+            <a th:href="@{/logout}" class="btn btn-danger" style="margin-left: 1rem; padding: 0.5rem 1rem;">Déconnexion</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <h1>Prêt à jouer ?</h1>
+        
+        <div th:if="${hasSavedGame}" style="margin-bottom: 2rem; padding: 1rem; background-color: #e9ecef; border-radius: 4px;">
+            <h3>Vous avez une partie en cours !</h3>
+            <a th:href="@{/game(resume=true)}" class="btn btn-success">Reprendre la partie sauvegardée</a>
+        </div>
+
+        <div style="margin-bottom: 2rem; border-top: 1px solid #dee2e6; padding-top: 2rem;">
+            <h3>Nouvelle partie</h3>
+            <form th:action="@{/game}" method="get">
+                <label for="difficulty">Niveau de difficulté :</label>
+                <select name="difficulty" id="difficulty">
+                    <option value="4x4">Facile (4x4)</option>
+                    <option value="6x6">Moyen (6x6)</option>
+                    <option value="8x8">Difficile (8x8)</option>
+                </select>
+                <button type="submit" class="btn btn-primary" style="border: none; cursor: pointer;">Jouer</button>
+            </form>
+        </div>
+
+        <div>
+            <a th:href="@{/leaderboard}" class="btn btn-primary" style="background-color: #17a2b8;">Voir le Leaderboard</a>
+        </div>
+    </div>
+</body>
+</html>
